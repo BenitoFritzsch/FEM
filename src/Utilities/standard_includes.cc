@@ -4,4 +4,7 @@
  * @author Benito Fritzsch
  */
 
- #include
+ #include <cassert>
+ #include <cstddef>
+ #include <vector>
+ #include <stdexcept>

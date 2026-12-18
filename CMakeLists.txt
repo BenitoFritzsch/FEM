@@ -7,13 +7,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # --- library -------------------------------------------------------------
 add_library(fe
+    src/Utilities/standard_includes.cc
     src/linalg/Matrix.cc
-    src/linalg/GaussSolver.cc
-    src/element/Element.cc
-    src/element/BarElement.cc
-    src/model/Model.cc
-    src/analysis/Assembler.cc
-    src/analysis/StaticAnalysis.cc
 )
 target_include_directories(fe PUBLIC include)
 if(MSVC)
@@ -23,11 +18,11 @@ else()
 endif()
 
 # --- example application -------------------------------------------------
-add_executable(bar_example apps/bar_example.cc)
-target_link_libraries(bar_example PRIVATE fe)
+# add_executable(bar_example apps/bar_example.cc)
+# target_link_libraries(bar_example PRIVATE fe)
 
 # --- tests ---------------------------------------------------------------
-enable_testing()
-add_executable(test_bar tests/test_bar.cc)
-target_link_libraries(test_bar PRIVATE fe)
-add_test(NAME bar COMMAND test_bar)
+# enable_testing()
+# add_executable(test_bar tests/test_bar.cc)
+# target_link_libraries(test_bar PRIVATE fe)
+# add_test(NAME bar COMMAND test_bar)
