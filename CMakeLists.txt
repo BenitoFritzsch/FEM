@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(fe
     src/Utilities/standard_includes.cc
     src/linalg/Matrix.cc
+    src/mesh/Node.cc
 )
 target_include_directories(fe PUBLIC include)
 if(MSVC)

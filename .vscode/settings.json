@@ -1,6 +1,7 @@
 {
   "cmake.useCMakePresets": "always",
   "cmake.configureOnOpen": true,
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/debug/compile_commands.json",
   "files.exclude": {
     "build": true,
     "**/.DS_Store": true
