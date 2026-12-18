@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include "../src/utilities/standard_includes.cc"
+
 class Node {
 private:
     int id_;    // unique identifier of the node
