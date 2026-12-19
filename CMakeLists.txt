@@ -11,6 +11,7 @@ add_library(fe
     src/Utilities/standard_includes.cc
     src/linalg/Matrix.cc
     src/mesh/Node.cc
+    src/main/Main.cc
 )
 target_include_directories(fe PUBLIC include)
 if(MSVC)
@@ -18,6 +19,9 @@ if(MSVC)
 else()
     target_compile_options(fe PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/exe/${CMAKE_BUILD_TYPE})
+add_executable(fe_tool src/main/Main.cc)
 
 # --- example application -------------------------------------------------
 # add_executable(bar_example apps/bar_example.cc)
