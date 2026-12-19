@@ -1,12 +1,13 @@
+/**
+ * @file Matrix.hpp
+ * @brief Dense, row-major matrix of doubles.
+ * @author Benito Fritzsch
+ */
+
 #pragma once
 
 #include "../src/utilities/standard_includes.cc"
 
-namespace fe {
-
-using Vector = std::vector<double>;
-
-/// Dense, row-major matrix of doubles.
 class Matrix {
 public:
     Matrix(std::size_t rows, std::size_t cols);
@@ -25,12 +26,10 @@ public:
     std::size_t cols() const noexcept { return cols_; }
 
     /// Matrix-vector product y = A * x.
-    Vector multiply(const Vector& x) const;
+    std::vector<double> multiply(const std::vector<double>& x) const;
 
 private:
     std::size_t rows_;
     std::size_t cols_;
     std::vector<double> data_;
 };
-
-}  // namespace fe

@@ -7,10 +7,8 @@
 #pragma once
 
 #include "../src/utilities/standard_includes.cc"
-
-class Matrix;
-class Node;
-class Vector;
+#include "fe/mesh/Node.hpp"
+#include "fe/linalg/Matrix.hpp"
 
 class Element {
 protected:
@@ -21,6 +19,10 @@ public:
     // Destructor
     virtual ~Element() = default;
 
+    // Forbid copying and assignment
+    Element(const Element&) = delete;
+    Element& operator=(const Element&) = delete;
+
     // Global degrees of freedom for the element
     virtual std::vector<int> dofs() const = 0;
 
@@ -28,6 +30,7 @@ public:
     virtual Matrix stiffness(const std::vector<Node> nodes) const = 0;
 
     // Intenal nodal forces for the element
-    Vector internalForces(const std::vector<Node>& nodes, const Vector& u) const;
+    std::vector<double> internalForces(const std::vector<Node>& nodes, const std::vector<double>& u) const;
+
 
 };

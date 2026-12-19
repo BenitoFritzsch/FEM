@@ -4,8 +4,10 @@
  * @author Benito Fritzsch
  */
 
- #include <cassert>
- #include <cstddef>
- #include <vector>
- #include <stdexcept>
- #include <iostream>
+#include <cassert>
+#include <cstddef>
+#include <vector>
+#include <stdexcept>
+#include <iostream>
+#include <map>
+#include <memory>
